@@ -1,0 +1,25 @@
+name: Identity Service demo
+on:
+  push:
+    branches:
+      - master
+      - 'demo/**'
+    paths:
+      - 'demo/**'
+      - '.github/workflows/identity-service-demo.yml'
+permissions:
+  contents: read
+jobs:
+  discount-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Compile and check demo Java code
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/identity-demo-classes"
+          javac -d "$RUNNER_TEMP/identity-demo-classes" demo/Discount.java demo/DiscountTest.java
+          java -cp "$RUNNER_TEMP/identity-demo-classes" DiscountTest
